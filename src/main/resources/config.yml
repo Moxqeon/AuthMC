@@ -1,0 +1,10 @@
+Proxy:
+  Enabled: true
+  Address: 127.0.0.1:7890
+
+Microsoft:
+  ClientId: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxx
+
+Login:
+  CheckIP: true
+  CheckLoginTime: 300

@@ -1,0 +1,71 @@
+plugins {
+    id("java-library")
+    id("maven-publish")
+}
+
+group = "com.github.Moxqeon"
+version = "1.0.0"
+
+repositories {
+    maven {
+        name = "Aliyun"
+        url = "https://maven.aliyun.com/repository/public"
+    }
+    maven {
+        name = "JitPack"
+        url = "https://jitpack.io"
+    }
+    maven {
+        name = "CodeMC"
+        url = "https://repo.codemc.io/repository/maven-public/"
+    }
+    maven {
+        name = "Lumine"
+        url = "https://mvn.lumine.io/repository/maven-public/"
+    }
+    maven {
+        name = "Minebench"
+        url = "https://repo.minebench.de/"
+    }
+    mavenCentral()
+}
+
+dependencies {
+    annotationProcessor("systems.manifold:manifold-props:2026.1.16")
+    annotationProcessor("systems.manifold:manifold-strings:2026.1.16")
+    annotationProcessor("systems.manifold:manifold-ext:2026.1.16")
+
+    compileOnly("org.jetbrains:annotations:26.1.0")
+    compileOnly("net.md-5:bungeecord-api:1.21-R0.4")
+    compileOnly("io.papermc.paper:paper-api:1.20.4-R0.1-SNAPSHOT")
+    compileOnly("com.github.SkriptLang:Skript:2.13.2")
+    compileOnly("com.github.Moxqeon:MoxLib:1.2.8")
+    compileOnly("me.clip:placeholderapi:2.11.1")
+}
+
+tasks{
+    processResources {
+        filteringCharset = "UTF-8"
+        def props = [version: version]
+        inputs.properties(props)
+        filesMatching("plugin.yml") {
+            expand(props)
+        }
+        filesMatching("bungee.yml") {
+            expand(props)
+        }
+    }
+    compileJava {
+        options.encoding = "UTF-8"
+        options.compilerArgs += ["-Xplugin:Manifold"]
+    }
+    javadoc {
+        options.encoding = "UTF-8"
+    }
+}
+
+java{
+    toolchain {
+        languageVersion.set(JavaLanguageVersion.of(21))
+    }
+}

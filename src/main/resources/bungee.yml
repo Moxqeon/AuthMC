@@ -1,0 +1,4 @@
+name: AuthMC
+main: org.moxqeon.bungee.auth.AuthBungee
+version: ${version}
+author: Moxqeon

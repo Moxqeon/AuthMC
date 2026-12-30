@@ -1,0 +1,15 @@
+name: AuthMC
+main: org.moxqeon.bukkit.auth.AuthBukkit
+api-version: 1.20
+version: ${version}
+author: Moxqeon
+depend:
+  - MoxLib
+softdepend:
+  - Skript
+commands:
+  auth:
+    description: "AuthMC查询指令"
+    usage: "/<command> [service|玩家名]"
+    permission: "authmc.command.auth"
+    permission-message: "§c你没有权限使用这个命令。"
