@@ -12,8 +12,11 @@ import org.moxqeon.platform.Platform;
  * @see AuthSync
  */
 public enum PackType {
+    /** 认证请求：后端 → 代理 */
     AUTH_REQUEST(Platform.BUKKIT),
+    /** 认证响应：代理 → 后端 */
     AUTH_RESPONSE(Platform.BUNGEE),
+    /** 认证同步：后端 → 代理 */
     AUTH_SYNC(Platform.BUKKIT);
 
     @val Platform source;

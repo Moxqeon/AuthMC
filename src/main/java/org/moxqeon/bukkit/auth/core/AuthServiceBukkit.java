@@ -52,12 +52,19 @@ import java.util.function.Supplier;
  * @see PlayerVerifyEvent
  */
 public final class AuthServiceBukkit implements IAuthService, Supplier<AuthBukkit> {
+    /** PersistentDataContainer 键：玩家是否已认证 */
     public static final NamespacedKey AUTH_KEY = Constructor.namespacedKey(AuthBukkit.NAMESPACE, "authenticated");
+    /** PersistentDataContainer 键：已绑定的微软邮箱 */
     public static final NamespacedKey MAIL_KEY = Constructor.namespacedKey(AuthBukkit.NAMESPACE, "mail");
+    /** PersistentDataContainer 键：当前用户代码 */
     public static final NamespacedKey USER_CODE_KEY = Constructor.namespacedKey(AuthBukkit.NAMESPACE, "user_code");
+    /** PersistentDataContainer 键：当前设备代码 */
     public static final NamespacedKey DEVICE_CODE_KEY = Constructor.namespacedKey(AuthBukkit.NAMESPACE, "device_code");
+    /** PersistentDataContainer 键：是否正在请求用户代码 */
     public static final NamespacedKey FETCHING_KEY = Constructor.namespacedKey(AuthBukkit.NAMESPACE, "fetching");
+    /** PersistentDataContainer 键：上次认证成功时的 IP */
     public static final NamespacedKey IP_ADDRESS_KEY = Constructor.namespacedKey(AuthBukkit.NAMESPACE, "ip_address");
+    /** PersistentDataContainer 键：上次退出时间戳（毫秒） */
     public static final NamespacedKey LAST_QUIT_TIME_KEY = Constructor.namespacedKey(AuthBukkit.NAMESPACE, "last_quit_time");
     private final AuthBukkit api;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
@@ -66,6 +73,11 @@ public final class AuthServiceBukkit implements IAuthService, Supplier<AuthBukki
     private final Map<String, String> userCodeFormData = new HashMap<>();
     private final Map<String, String> tokenFormData = new HashMap<>();
 
+    /**
+     * 构造 Bukkit 认证服务，读取代理配置并启动异步轮询任务。
+     *
+     * @param api Bukkit 插件主类
+     */
     public AuthServiceBukkit(@NotNull AuthBukkit api) {
         api.getLogger().info("Starting auth service...");
         this.api = api;
@@ -121,6 +133,11 @@ public final class AuthServiceBukkit implements IAuthService, Supplier<AuthBukki
         return api;
     }
 
+    /**
+     * 异步向微软设备代码端点请求用户代码，并写入玩家的 PersistentDataContainer。
+     *
+     * @param player 目标玩家
+     */
     public void fetchUserCode(@NotNull Player player) {
         AuthMC.instance().logger.info("Fetching user code for player: ${player.getName()}");
         PersistentDataContainer container = player.getPersistentDataContainer();
@@ -135,10 +152,22 @@ public final class AuthServiceBukkit implements IAuthService, Supplier<AuthBukki
         });
     }
 
+    /**
+     * 读取玩家已绑定的微软邮箱。
+     *
+     * @param player 目标玩家
+     * @return 已绑定的邮箱，未绑定时返回 {@code null}
+     */
     @Nullable public String getMail(@NotNull Player player) {
         return player.getPersistentDataContainer().get(MAIL_KEY, PersistentDataType.STRING);
     }
 
+    /**
+     * 若玩家尚未绑定邮箱，则将本次获取的邮箱写入其 PersistentDataContainer。
+     *
+     * @param player 目标玩家
+     * @param mail   本次验证获取的微软邮箱
+     */
     public void tryBind(@NotNull Player player, @NotNull String mail) {
         if (getMail(player) == null) {
             player.getPersistentDataContainer().set(MAIL_KEY, PersistentDataType.STRING, mail);
@@ -146,6 +175,13 @@ public final class AuthServiceBukkit implements IAuthService, Supplier<AuthBukki
         }
     }
 
+    /**
+     * 将本次获取的邮箱与玩家已绑定邮箱比对，并触发 {@link PlayerVerifyEvent}。
+     *
+     * @param player 目标玩家
+     * @param mail   本次验证获取的微软邮箱
+     * @return 邮箱匹配且认证通过返回 {@code true}
+     */
     public boolean verify(@NotNull Player player, @NotNull String mail) {
         api.getLogger().info("try verifying mail: " + mail);
         PersistentDataContainer container = player.getPersistentDataContainer();
@@ -161,6 +197,12 @@ public final class AuthServiceBukkit implements IAuthService, Supplier<AuthBukki
         }
     }
 
+    /**
+     * 从玩家的 PersistentDataContainer 读取当前认证结果。
+     *
+     * @param player 目标玩家
+     * @return 该玩家的认证结果
+     */
     @NotNull public AuthResult getAuthResult(@NotNull Player player) {
         PersistentDataContainer container = player.getPersistentDataContainer();
         if (container.has(AUTH_KEY, PersistentDataType.BOOLEAN)) {

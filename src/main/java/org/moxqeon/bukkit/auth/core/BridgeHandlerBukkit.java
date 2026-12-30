@@ -31,6 +31,11 @@ import java.util.function.Supplier;
 public final class BridgeHandlerBukkit implements Consumer<BridgePack>, Supplier<AuthBukkit> {
     private final AuthBukkit api;
 
+    /**
+     * 构造 Bukkit 端桥接处理器。
+     *
+     * @param api Bukkit 插件主类
+     */
     public BridgeHandlerBukkit(@NotNull AuthBukkit api) {
         this.api = api;
     }

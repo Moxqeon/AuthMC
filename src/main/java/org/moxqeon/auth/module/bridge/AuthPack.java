@@ -22,6 +22,12 @@ import java.util.UUID;
  */
 public abstract class AuthPack {
 
+    /**
+     * 将底层桥接包反序列化为具体的 {@link AuthPack} 子类。
+     *
+     * @param pack 底层桥接包
+     * @return 对应的请求/响应/同步包实例
+     */
     @NotNull
     public static AuthPack fromBridgePack(@NotNull BridgePack pack) {
         ByteArrayDataInput input = ByteStreams.newDataInput(pack.getData());
@@ -36,13 +42,29 @@ public abstract class AuthPack {
     @val PackType type;
     @val UUID uniqueId;
 
+    /**
+     * 构造桥接数据包。
+     *
+     * @param type 数据包类型
+     * @param uuid 关联玩家的 UUID
+     */
     protected AuthPack(@NotNull PackType type, @NotNull UUID uuid) {
         this.type = type;
         uniqueId = uuid;
     }
 
+    /**
+     * 将该包序列化为字节数组。
+     *
+     * @return 序列化后的字节
+     */
     public abstract byte[] toByteArray();
 
+    /**
+     * 将该包装为可在 {@code auth} 通道上发送的底层桥接包。
+     *
+     * @return 底层桥接包
+     */
     public BridgePack toBridgePack() {
         return new BridgePack("auth", toByteArray());
     }

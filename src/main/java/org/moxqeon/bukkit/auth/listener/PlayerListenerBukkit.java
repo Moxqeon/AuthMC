@@ -40,6 +40,11 @@ import org.moxqeon.bukkit.module.bridge.BridgeBukkit;
 public final class PlayerListenerBukkit implements Listener {
     private final AuthBukkit api;
 
+    /**
+     * 构造 Bukkit 端玩家监听器。
+     *
+     * @param api Bukkit 插件主类
+     */
     public PlayerListenerBukkit(@NotNull AuthBukkit api) {
         this.api = api;
     }

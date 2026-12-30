@@ -20,6 +20,11 @@ public final class SkriptListener implements Listener {
 
     private final AuthBukkit api;
 
+    /**
+     * 构造 Skript 集成监听器。
+     *
+     * @param api Bukkit 插件主类
+     */
     public SkriptListener(@NotNull AuthBukkit api) {
         this.api = api;
     }

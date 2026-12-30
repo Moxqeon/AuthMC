@@ -31,10 +31,20 @@ public final class PlayerListenerBungee implements Listener, Supplier<AuthBungee
 
     private final AuthBungee api;
 
+    /**
+     * 构造代理端玩家监听器。
+     *
+     * @param api 代理端插件主类
+     */
     public PlayerListenerBungee(@NotNull AuthBungee api) {
         this.api = api;
     }
 
+    /**
+     * 处理玩家退出代理事件，记录退出时间。
+     *
+     * @param event 退出事件
+     */
     @EventHandler
     public void onServerDisconnect(ServerDisconnectEvent event) {
         ProxiedPlayer player = event.getPlayer();
@@ -43,6 +53,11 @@ public final class PlayerListenerBungee implements Listener, Supplier<AuthBungee
         authService.handleDisconnect(player);
     }
 
+    /**
+     * 处理玩家跨服连接事件，按 IP + 时间窗口判定是否自动放行。
+     *
+     * @param event 跨服连接事件
+     */
     @EventHandler
     public void onServerConnect(ServerConnectEvent event) {
         ProxiedPlayer player = event.getPlayer();

@@ -12,6 +12,9 @@ import org.moxqeon.bukkit.auth.command.AuthCommandBukkitExecutor;
  * @see AuthCommandBukkitExecutor
  */
 public final class AuthCommandBungee extends Command {
+    /**
+     * 注册 {@code auth} 命令及其权限与别名。
+     */
     public AuthCommandBungee() {
         super("authmc:auth", "authmc.command.auth", "auth");
     }

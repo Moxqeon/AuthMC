@@ -34,17 +34,30 @@ import org.moxqeon.platform.PlatformPluginSupplier;
  * @see BridgeHandlerBukkit
  */
 public final class AuthBukkit extends JavaPlugin implements PlatformPluginSupplier<AuthMC> {
+    /** 跨端桥接与 PersistentDataContainer 使用的命名空间 */
     public static final String NAMESPACE = "auth";
+    /** 玩家消息前缀（MiniMessage 格式） */
     public static final String PREFIX = "<aqua>[<yellow>AuthMC<aqua>] ";
 
     private static AuthBukkit instance;
 
+    /**
+     * 获取插件主类单例实例。
+     *
+     * @return 已启用的 {@link AuthBukkit} 实例
+     */
     public static AuthBukkit instance() {
         return Preconditions.checkNotNull(instance);
     }
 
     private AuthMC api;
     private BridgeBukkit bridge;
+
+    /**
+     * Bukkit 插件主类构造器（由 Bukkit 服务器实例化）。
+     */
+    public AuthBukkit() {
+    }
 
     @Override
     public void onEnable() {
@@ -82,6 +95,11 @@ public final class AuthBukkit extends JavaPlugin implements PlatformPluginSuppli
         return api;
     }
 
+    /**
+     * 获取已注册的 BungeeCord 桥接通道。
+     *
+     * @return 桥接通道实例，未启用代理桥接时为 {@code null}
+     */
     public BridgeBukkit getBridge() {
         return bridge;
     }

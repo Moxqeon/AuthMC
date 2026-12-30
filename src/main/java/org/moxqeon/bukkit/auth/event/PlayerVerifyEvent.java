@@ -24,6 +24,13 @@ public final class PlayerVerifyEvent extends PlayerEvent {
     @val boolean isSuccess;
     @val boolean isFromProxy;
 
+    /**
+     * 构造验证完成事件。
+     *
+     * @param who        被验证的玩家
+     * @param isSuccess  验证是否通过
+     * @param isFromProxy 结果是否来源于代理端同步
+     */
     public PlayerVerifyEvent(@NotNull Player who, boolean isSuccess, boolean isFromProxy) {
         super(who);
         this.isSuccess = isSuccess;
@@ -36,6 +43,11 @@ public final class PlayerVerifyEvent extends PlayerEvent {
         return HANDLERS;
     }
 
+    /**
+     * 获取事件处理器注册表（Bukkit 要求的静态方法）。
+     *
+     * @return 事件处理器列表
+     */
     @NotNull
     public static HandlerList getHandlerList() {
         return HANDLERS;

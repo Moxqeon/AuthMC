@@ -14,6 +14,12 @@ import org.moxqeon.auth.AuthMC;
  * @see org.moxqeon.bungee.auth.command.AuthCommandBungee
  */
 public final class AuthCommandBukkitExecutor implements CommandExecutor {
+    /**
+     * 构造 Bukkit 端 {@code /auth} 命令执行器。
+     */
+    public AuthCommandBukkitExecutor() {
+    }
+
     @Override public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NonNull @NotNull String[] args) {
         if (args.length == 0) return false;
         if (args[0].equals("service")) {

@@ -17,6 +17,12 @@ import java.util.UUID;
 public final class AuthResponse extends AuthPack {
     @val boolean isAuthenticated;
 
+    /**
+     * 构造认证响应包。
+     *
+     * @param uuid 被响应玩家的 UUID
+     * @param isAuthenticated 当前认证状态
+     */
     public AuthResponse(@NotNull UUID uuid, boolean isAuthenticated) {
         super(PackType.AUTH_RESPONSE,uuid);
         this.isAuthenticated = isAuthenticated;
@@ -31,6 +37,11 @@ public final class AuthResponse extends AuthPack {
         return out.toByteArray();
     }
 
+    /**
+     * 将该响应转换为 {@link AuthResult}。
+     *
+     * @return 对应的认证结果对象
+     */
     public AuthResult toAuthResult() {
         return new AuthResult(uniqueId, isAuthenticated);
     }

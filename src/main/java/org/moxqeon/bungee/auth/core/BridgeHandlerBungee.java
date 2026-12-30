@@ -29,6 +29,11 @@ public final class BridgeHandlerBungee implements Consumer<BridgePack>, Supplier
 
     @val AuthBungee api;
 
+    /**
+     * 构造代理端桥接处理器。
+     *
+     * @param api 代理端插件主类
+     */
     public BridgeHandlerBungee(@NotNull AuthBungee api) {
         this.api = api;
     }

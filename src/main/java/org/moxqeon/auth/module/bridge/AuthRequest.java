@@ -15,6 +15,11 @@ import java.util.UUID;
  * @see AuthResponse
  */
 public final class AuthRequest extends AuthPack {
+    /**
+     * 构造认证请求包。
+     *
+     * @param uuid 被询问玩家的 UUID
+     */
     public AuthRequest(@NotNull UUID uuid) {
         super(PackType.AUTH_REQUEST, uuid);
     }

@@ -38,10 +38,18 @@ import java.util.UUID;
 public final class LanguageSupplier {
     private final AuthBukkit authBukkit;
 
+    /**
+     * 构造语言组件供应商。
+     *
+     * @param authBukkit Bukkit 插件主类
+     */
     public LanguageSupplier(@NotNull AuthBukkit authBukkit) {
         this.authBukkit = authBukkit;
     }
 
+    /**
+     * 注册所有特殊语言节点的自定义渲染逻辑。
+     */
     public void supply() {
         Language.registerSpecial(authBukkit, new String[]{"Hint.Login", "Hint.Register"}, ((component, context) -> {
             List<Component> components = new ArrayList<>();

@@ -21,20 +21,41 @@ public final class AuthResult implements IAuthResult {
     @override @val UUID uniqueId;
     @override @val boolean isAuthenticated;
 
+    /**
+     * 构造未认证的结果对象。
+     *
+     * @param uuid 玩家 UUID
+     */
     public AuthResult(@NotNull UUID uuid) {
         this(uuid, false);
     }
 
+    /**
+     * 构造认证结果对象。
+     *
+     * @param uuid 玩家 UUID
+     * @param isAuthenticated 是否已认证
+     */
     public AuthResult(@NotNull UUID uuid, boolean isAuthenticated) {
         uniqueId = uuid;
         this.isAuthenticated = isAuthenticated;
     }
 
+    /**
+     * 转换为 {@link AuthResponse} 桥接包。
+     *
+     * @return 对应的响应包
+     */
     @NotNull
     public AuthResponse toResponse() {
         return new AuthResponse(uniqueId, isAuthenticated);
     }
 
+    /**
+     * 转换为 {@link AuthSync} 桥接包。
+     *
+     * @return 对应的同步包
+     */
     @NotNull
     public AuthSync toSync() {
         return new AuthSync(uniqueId, isAuthenticated);

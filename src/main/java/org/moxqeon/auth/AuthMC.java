@@ -31,6 +31,11 @@ public final class AuthMC implements PlatformPlugin {
     @override @val final Logger logger;
     @val final AuthManager authManager;
 
+    /**
+     * 构造跨平台核心，初始化数据目录、日志器与认证管理器。
+     *
+     * @param platform 当前运行平台
+     */
     public AuthMC(@NotNull Platform platform) {
         this.dataFolder = new File(System.getProperty("user.dir"), FileUtil.SLASH + "plugins" + FileUtil.SLASH + "AuthMC");
         FileUtil.createDir(this.dataFolder);
@@ -45,6 +50,11 @@ public final class AuthMC implements PlatformPlugin {
         this.authManager = new AuthManager();
     }
 
+    /**
+     * 获取当前平台的插件供应器。
+     *
+     * @return 平台插件供应器
+     */
     @NotNull public static PlatformPluginSupplier<AuthMC> getAccessor() {
         return switch (Platform.get()) {
             case BUKKIT -> AuthBukkit.instance();
@@ -52,6 +62,11 @@ public final class AuthMC implements PlatformPlugin {
         };
     }
 
+    /**
+     * 获取跨平台核心单例。
+     *
+     * @return {@link AuthMC} 实例
+     */
     @NotNull public static AuthMC instance() {
         return getAccessor().get();
     }

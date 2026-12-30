@@ -35,6 +35,11 @@ import java.nio.charset.StandardCharsets;
 public final class AuthBungee extends Plugin implements PlatformPluginSupplier<AuthMC> {
     private static AuthBungee instance;
 
+    /**
+     * 获取代理端插件主类单例实例。
+     *
+     * @return 已启用的 {@link AuthBungee} 实例
+     */
     public static AuthBungee instance() {
         return Preconditions.checkNotNull(instance);
     }
@@ -44,6 +49,12 @@ public final class AuthBungee extends Plugin implements PlatformPluginSupplier<A
     private final YamlConfiguration yaml = ConfigurationProvider.getProvider(YamlConfiguration.class).castAs(YamlConfiguration.class);
     private Configuration config = null;
     private BridgeBungee bridge;
+
+    /**
+     * BungeeCord 插件主类构造器（由代理端实例化）。
+     */
+    public AuthBungee() {
+    }
 
     @Override public void onEnable() {
         Preconditions.checkState(instance == null, "Plugin shouldn't be enabled multiple times");
@@ -79,10 +90,20 @@ public final class AuthBungee extends Plugin implements PlatformPluginSupplier<A
         return api;
     }
 
+    /**
+     * 获取代理端桥接通道。
+     *
+     * @return 桥接通道实例
+     */
     public BridgeBungee getBridge() {
         return bridge;
     }
 
+    /**
+     * 获取代理端加载的 {@code config.yml} 配置。
+     *
+     * @return 配置对象
+     */
     @NotNull public Configuration getConfig() {
         return config;
     }

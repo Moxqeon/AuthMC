@@ -15,6 +15,11 @@ import org.jetbrains.annotations.NotNull;
 public final class PlayerPassVerifyEvent extends PlayerEvent {
     private static final HandlerList HANDLERS = new HandlerList();
 
+    /**
+     * 构造免验证通过事件。
+     *
+     * @param who 通过验证的玩家
+     */
     public PlayerPassVerifyEvent(@NotNull Player who) {
         super(who);
     }
@@ -25,6 +30,11 @@ public final class PlayerPassVerifyEvent extends PlayerEvent {
         return HANDLERS;
     }
 
+    /**
+     * 获取事件处理器注册表（Bukkit 要求的静态方法）。
+     *
+     * @return 事件处理器列表
+     */
     @NotNull
     public static HandlerList getHandlerList() {
         return HANDLERS;

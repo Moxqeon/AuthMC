@@ -35,6 +35,11 @@ public final class AuthServiceBungee implements IAuthService {
     private final Map<UUID, Long> lastActives = new ConcurrentHashMap<>();
     private final Map<UUID, String> ipAddresses = new ConcurrentHashMap<>();
 
+    /**
+     * 构造代理端认证服务。
+     *
+     * @param api 代理端插件主类
+     */
     public AuthServiceBungee(@NotNull AuthBungee api) {
         this.api = api;
     }
@@ -43,6 +48,11 @@ public final class AuthServiceBungee implements IAuthService {
         return new AuthResult(uuid, authResults.getOrDefault(uuid, false));
     }
 
+    /**
+     * 同步后端推送的认证结果，并记录该玩家的当前连接 IP。
+     *
+     * @param authSync 后端发来的同步包
+     */
     public void syncAuthResult(@NotNull AuthSync authSync) {
         authResults.put(authSync.uniqueId, authSync.isAuthenticated);
         ProxiedPlayer player = ProxyServer.getInstance().getPlayer(authSync.uniqueId);
@@ -52,14 +62,31 @@ public final class AuthServiceBungee implements IAuthService {
             ipAddresses.put(player.getUniqueId(), address.getHostString());
     }
 
+    /**
+     * 记录玩家退出代理的时间戳，供下次跨服免验证判定。
+     *
+     * @param player 退出的玩家
+     */
     public void handleDisconnect(@NotNull ProxiedPlayer player) {
         lastActives.put(player.getUniqueId(), System.currentTimeMillis());
     }
 
+    /**
+     * 查询玩家上次记录的连接 IP。
+     *
+     * @param uuid 玩家 UUID
+     * @return 上次 IP，无记录时返回 {@code null}
+     */
     @Nullable public String getIP(@NotNull UUID uuid) {
         return ipAddresses.get(uuid);
     }
 
+    /**
+     * 查询玩家上次退出代理的时间戳。
+     *
+     * @param uuid 玩家 UUID
+     * @return 上次退出时间（毫秒），无记录时返回 {@code null}
+     */
     @Nullable public Long getLastActive(@NotNull UUID uuid) {
         return lastActives.get(uuid);
     }

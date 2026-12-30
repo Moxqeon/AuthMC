@@ -18,6 +18,12 @@ import java.util.UUID;
 public final class AuthSync extends AuthPack {
     @val boolean isAuthenticated;
 
+    /**
+     * 构造认证同步包。
+     *
+     * @param uuid 玩家 UUID
+     * @param isAuthenticated 同步的认证状态
+     */
     public AuthSync(@NotNull UUID uuid, boolean isAuthenticated) {
         super(PackType.AUTH_SYNC, uuid);
         this.isAuthenticated = isAuthenticated;

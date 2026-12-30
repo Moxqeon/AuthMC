@@ -17,6 +17,9 @@ import org.moxqeon.platform.Platform;
 public final class AuthManager {
     private final IAuthService authService;
 
+    /**
+     * 构造认证管理器，并根据当前平台反射加载对应的认证服务实现。
+     */
     public AuthManager() {
         switch (Platform.get()) {
             case BUKKIT ->
@@ -27,6 +30,12 @@ public final class AuthManager {
         }
     }
 
+    /**
+     * 获取已按平台加载的认证服务。
+     *
+     * @param <T> 认证服务的具体类型
+     * @return 当前平台的认证服务实例
+     */
     public <T extends IAuthService> T getAuthService() {
         return authService.cast();
     }
